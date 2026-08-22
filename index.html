@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Домашні торти на замовлення в Запоріжжі | Валерія</title>
+<meta name="description" content="Домашні торти на замовлення в Запоріжжі: дитячі, весільні, ювілейні та корпоративні. Понад 12 років досвіду, 550 грн за кілограм. Замовлення через чат OLX.">
+<meta name="theme-color" content="#fdf6ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fdf6ec;
+    --cream2:#f6ead7;
+    --white:#fffdfa;
+    --blush:#fbeef1;
+    --blush2:#f8dee6;
+    --berry:#c13a63;
+    --berry-deep:#a02b50;
+    --berry-soft:#f2cdd9;
+    --cacao:#3f2527;
+    --cacao-mid:#6b4437;
+    --cacao-deep:#2f1a1c;
+    --ink:#3a2225;
+    --ink-soft:#83625a;
+    --shadow:0 22px 50px rgba(122,53,74,.16);
+    --shadow-sm:0 10px 26px rgba(122,53,74,.12);
+    --r:22px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-padding-top:96px}
+  @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+  html,body{overflow-x:clip}
+  body{
+    font-family:"Manrope",system-ui,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  ::selection{background:var(--berry);color:#fff}
+
+  .wrap{width:min(1160px,100%);margin-inline:auto;padding-inline:clamp(18px,4vw,32px)}
+  section{padding-block:clamp(60px,8.5vw,104px);position:relative}
+
+  h1,h2,h3,.logo,.calc-num{font-family:"Unbounded",sans-serif;line-height:1.22;font-weight:600}
+  .h2{font-size:clamp(1.5rem,3.4vw,2.25rem);color:var(--cacao);margin-bottom:14px}
+  .lead{color:var(--ink-soft);max-width:640px;font-size:clamp(1rem,1.35vw,1.1rem)}
+  .sec-head{margin-bottom:clamp(30px,4.5vw,50px)}
+  .sec-head.center{text-align:center}
+  .sec-head.center .lead{margin-inline:auto}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,var(--berry),var(--berry-deep));
+    color:#fff;font-weight:800;font-size:1rem;
+    padding:15px 30px;border-radius:999px;border:0;
+    box-shadow:0 14px 30px rgba(193,58,99,.34);
+    transition:transform .28s ease,box-shadow .28s ease,filter .28s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(193,58,99,.42);filter:brightness(1.05)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn.light{background:#fffdfa;color:var(--berry-deep);box-shadow:0 14px 30px rgba(47,26,28,.28)}
+  .btn.light:hover{box-shadow:0 20px 42px rgba(47,26,28,.36)}
+  .btn.big{padding:18px 38px;font-size:1.06rem}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===================== HEADER ===================== */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:60;
+    background:rgba(253,246,236,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transition:box-shadow .3s ease,background .3s ease;
+  }
+  header.scrolled{background:rgba(253,246,236,.95);box-shadow:0 10px 30px rgba(122,53,74,.12)}
+  .head-in{display:flex;align-items:center;gap:20px;padding-block:15px}
+  .logo{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;color:var(--cacao);letter-spacing:.02em}
+  .logo svg{width:30px;height:30px;color:var(--berry);flex:none}
+  nav{display:flex;gap:26px;margin-inline:auto}
+  nav a{font-size:15px;font-weight:600;color:var(--cacao);position:relative;padding-block:4px}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;
+    background:var(--berry);border-radius:2px;transform:scaleX(0);transform-origin:left;
+    transition:transform .3s ease;
+  }
+  nav a:hover::after{transform:scaleX(1)}
+  .head-cta{padding:11px 22px;font-size:.92rem}
+
+  .burger{
+    display:none;width:44px;height:44px;border:0;background:var(--blush);
+    border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    margin-left:auto;
+  }
+  .burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--cacao);transition:transform .3s ease,opacity .3s ease}
+  header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  header.open .burger span:nth-child(2){opacity:0}
+  header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-cta{display:none}
+
+  /* ===================== HERO ===================== */
+  .hero{padding-top:clamp(104px,13vw,148px);padding-bottom:0}
+  .hero-panel{
+    position:relative;
+    background:linear-gradient(150deg,#fceef2 0%,var(--blush2) 55%,#f7d4df 100%);
+    border-radius:clamp(26px,4vw,44px);
+    padding:clamp(30px,5vw,64px);
+    padding-bottom:clamp(56px,7vw,90px);
+    box-shadow:var(--shadow);
+  }
+  .hero-in{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(28px,4vw,56px);align-items:center}
+  .hero h1{font-size:clamp(1.9rem,4.4vw,3.15rem);color:var(--cacao);margin-bottom:18px;font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--berry)}
+  .hero-sub{color:#6f4a4d;font-size:clamp(1.02rem,1.4vw,1.14rem);max-width:520px;margin-bottom:26px}
+  .hero-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-cta small{color:#8a5f63;max-width:200px;line-height:1.45}
+  .facts{display:flex;gap:clamp(20px,3.4vw,44px);flex-wrap:wrap}
+  .fact b{display:block;font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--berry)}
+  .fact span{font-size:.88rem;color:#8a5f63}
+  .hero-photo{position:relative;max-width:440px;justify-self:center;width:100%}
+  .hero-photo::before{
+    content:"";position:absolute;inset:-8% -10%;
+    background:radial-gradient(closest-side,rgba(255,255,255,.85),transparent 72%);
+    z-index:0;
+  }
+  .hero-img{
+    position:relative;z-index:1;overflow:hidden;
+    border-radius:42% 58% 55% 45%/46% 40% 60% 54%;
+    box-shadow:0 30px 60px rgba(122,53,74,.28);
+    transform:rotate(-1.5deg);
+  }
+  .hero-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .spr{position:absolute;border-radius:50%;z-index:0;opacity:.55}
+  .s1{width:14px;height:14px;background:var(--berry);top:12%;left:5%}
+  .s2{width:9px;height:9px;background:#fff;top:24%;left:44%}
+  .s3{width:12px;height:12px;background:#e8a87c;bottom:30%;left:2%}
+  .s4{width:10px;height:10px;background:var(--cacao-mid);top:8%;right:6%}
+  .s5{width:15px;height:15px;background:#fff;bottom:16%;right:3%}
+  .s6{width:8px;height:8px;background:var(--berry);bottom:40%;right:38%}
+  .drip{position:absolute;left:0;right:0;bottom:-53px;width:100%;height:56px;display:block}
+  .drip *{fill:#f7d4df}
+
+  /* ===================== FLAVORS ===================== */
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:18px}
+  .fcard{
+    background:var(--white);border:1px solid rgba(63,37,39,.07);
+    border-radius:var(--r);padding:26px 24px;
+    box-shadow:0 4px 14px rgba(122,53,74,.06);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .fcard:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm)}
+  .fmed{
+    width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-family:"Unbounded",sans-serif;font-weight:600;font-size:1.05rem;color:#fff;margin-bottom:16px;
+  }
+  .c1{background:linear-gradient(135deg,var(--berry),var(--berry-deep))}
+  .c2{background:linear-gradient(135deg,#8a5a44,#5c3a2a)}
+  .c3{background:linear-gradient(135deg,#d98f6c,#b06a45)}
+  .fcard h3{font-size:1.02rem;color:var(--cacao);margin-bottom:8px}
+  .fcard p{font-size:.93rem;color:var(--ink-soft)}
+  .fcard.custom{
+    background:transparent;border:2px dashed var(--berry-soft);
+    box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;
+  }
+  .fcard.custom h3{font-size:1.08rem}
+  .fcard.custom a{color:var(--berry);font-weight:800;display:inline-flex;align-items:center;gap:8px;transition:gap .25s ease}
+  .fcard.custom a:hover{gap:13px}
+  .fcard.custom svg{width:17px;height:17px}
+
+  /* ===================== OCCASIONS ===================== */
+  .occasions{background:var(--blush)}
+  .ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .ocard{
+    background:var(--white);border-radius:var(--r);padding:30px 26px;
+    box-shadow:0 4px 14px rgba(122,53,74,.06);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .ocard:hover{transform:translateY(-6px);box-shadow:var(--shadow-sm)}
+  .oic{
+    width:56px;height:56px;border-radius:18px;background:var(--blush);
+    display:flex;align-items:center;justify-content:center;color:var(--berry);margin-bottom:18px;
+  }
+  .oic svg{width:28px;height:28px}
+  .ocard h3{font-size:1.02rem;color:var(--cacao);margin-bottom:9px}
+  .ocard p{font-size:.92rem;color:var(--ink-soft)}
+
+  /* ===================== GALLERY ===================== */
+  .gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:235px;gap:18px}
+  .gal figure{position:relative;overflow:hidden;border-radius:26px;box-shadow:var(--shadow-sm);margin:0}
+  .gal .big{grid-column:span 2;grid-row:span 2}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+  .gal figure:hover img{transform:scale(1.06)}
+  .gal .tag{
+    position:absolute;left:14px;bottom:14px;z-index:2;
+    background:rgba(255,253,250,.92);color:var(--cacao);
+    font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:999px;
+    box-shadow:0 6px 16px rgba(47,26,28,.16);
+  }
+  .gal .cta-tile{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px;
+    background:linear-gradient(150deg,var(--berry),var(--berry-deep));
+    color:#fff;padding:28px;border-radius:26px;box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .gal .cta-tile:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(160,43,80,.4)}
+  .gal .cta-tile b{font-family:"Unbounded",sans-serif;font-weight:600;font-size:1.05rem;line-height:1.35}
+  .gal .cta-tile span{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}
+  .gal .cta-tile svg{width:17px;height:17px;transition:transform .25s ease}
+  .gal .cta-tile:hover svg{transform:translateX(5px)}
+
+  /* ===================== CHAT Q&A ===================== */
+  .chatqa{background:var(--white)}
+  .qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .qcard{
+    background:var(--cream);border:1px solid rgba(63,37,39,.06);
+    border-radius:var(--r);padding:28px 28px 26px;
+    transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .qcard:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+  .qtop{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--berry);margin-bottom:14px}
+  .qtop::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--berry)}
+  .qcard h3{font-size:1rem;color:var(--cacao);margin-bottom:9px}
+  .qcard p{font-size:.94rem;color:var(--ink-soft)}
+
+  /* ===================== STEPS ===================== */
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative}
+  .steps-row::before{
+    content:"";position:absolute;top:30px;left:9%;right:9%;
+    border-top:2px dashed var(--berry-soft);
+  }
+  .step{position:relative;text-align:center;padding-inline:6px}
+  .snum{
+    width:60px;height:60px;border-radius:50%;margin:0 auto 18px;position:relative;z-index:1;
+    background:linear-gradient(135deg,var(--berry),var(--berry-deep));
+    color:#fff;font-family:"Unbounded",sans-serif;font-weight:600;font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 24px rgba(193,58,99,.35);
+    border:5px solid var(--cream);
+  }
+  .step h3{font-size:1rem;color:var(--cacao);margin-bottom:8px}
+  .step p{font-size:.92rem;color:var(--ink-soft);max-width:240px;margin-inline:auto}
+
+  /* ===================== CALCULATOR ===================== */
+  .calcsec{
+    background:
+      radial-gradient(640px 340px at 88% -10%,rgba(193,58,99,.4),transparent 65%),
+      radial-gradient(520px 300px at 4% 110%,rgba(193,58,99,.22),transparent 60%),
+      var(--cacao);
+  }
+  .calcsec .h2{color:var(--cream)}
+  .calcsec .lead{color:#d9bdb2}
+  .calc-card{
+    display:grid;grid-template-columns:1.15fr .85fr;
+    background:var(--cream);border-radius:30px;overflow:hidden;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+  }
+  .calc-controls{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;gap:26px}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .field-head label{font-weight:800;color:var(--cacao)}
+  .field-head output{font-family:"Unbounded",sans-serif;font-weight:600;color:var(--berry);font-size:1.05rem}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:99px;
+    background:linear-gradient(90deg,var(--berry) 20%,var(--cream2) 20%);outline:none;cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:27px;height:27px;border-radius:50%;
+    background:#fff;border:4px solid var(--berry);
+    box-shadow:0 5px 14px rgba(193,58,99,.4);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--berry);
+    box-shadow:0 5px 14px rgba(193,58,99,.4);
+  }
+  input[type=range]::-moz-range-track{height:9px;border-radius:99px;background:var(--cream2)}
+  input[type=range]::-moz-range-progress{height:9px;border-radius:99px;background:var(--berry)}
+  input[type=range]:focus-visible{outline:3px solid var(--berry-soft);outline-offset:5px}
+  .range-scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--ink-soft);margin-top:9px}
+  select{
+    width:100%;padding:15px 44px 15px 17px;border-radius:15px;
+    border:1.5px solid var(--berry-soft);background-color:var(--white);
+    background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="9" viewBox="0 0 14 9" fill="none"><path d="M1 1l6 6 6-6" stroke="%23c13a63" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    background-repeat:no-repeat;background-position:right 17px center;
+    font:inherit;font-weight:600;color:var(--ink);
+    -webkit-appearance:none;appearance:none;cursor:pointer;
+  }
+  select:focus-visible{outline:3px solid var(--berry-soft);outline-offset:2px}
+  .calc-result{
+    background:linear-gradient(160deg,var(--berry),var(--berry-deep));
+    color:#fff;padding:clamp(28px,3.4vw,44px);
+    display:flex;flex-direction:column;justify-content:center;gap:12px;
+  }
+  .calc-label{font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+  .calc-num{font-size:clamp(1.9rem,3.2vw,2.6rem);font-weight:700;line-height:1.1}
+  .calc-sum{font-size:.95rem;opacity:.9;min-height:1.6em}
+  .calc-result .btn{margin-top:14px;align-self:flex-start}
+  .calc-note{font-size:.82rem;opacity:.75;margin-top:6px;max-width:320px}
+
+  /* ===================== CONTACTS ===================== */
+  .contact-card{
+    display:grid;grid-template-columns:1.05fr .95fr;
+    background:var(--white);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);
+  }
+  .contact-l{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+  .contact-l .h2{margin-bottom:16px}
+  .contact-l p{color:var(--ink-soft);max-width:440px;margin-bottom:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .chip{
+    background:var(--blush);color:var(--cacao);font-size:.85rem;font-weight:700;
+    padding:9px 16px;border-radius:999px;
+  }
+  .contact-r{position:relative;min-height:340px}
+  .contact-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--cacao-deep);color:#d9bdb2;position:relative}
+  .foot-drip{position:absolute;left:0;right:0;top:-53px;width:100%;height:56px;display:block;pointer-events:none}
+  .foot-drip *{fill:var(--cream)}
+  .foot-in{display:flex;align-items:flex-start;justify-content:space-between;gap:34px;flex-wrap:wrap;padding-block:64px 40px}
+  .foot-brand .logo{color:var(--cream);margin-bottom:12px}
+  .foot-brand p{font-size:.92rem;max-width:300px}
+  .foot-nav{display:flex;gap:24px;flex-wrap:wrap}
+  .foot-nav a{font-size:.92rem;font-weight:600;transition:color .25s ease}
+  .foot-nav a:hover{color:#fff}
+  .foot-cta{background:rgba(193,58,99,.18);box-shadow:none;color:#fff}
+  .foot-cta:hover{background:var(--berry);box-shadow:0 14px 30px rgba(193,58,99,.35)}
+  .foot-bottom{
+    border-top:1px solid rgba(253,246,236,.14);
+    padding-block:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:.84rem;color:#a98d82;
+  }
+
+  /* ===================== MOBILE ===================== */
+  @media (max-width:1020px){
+    .ogrid{grid-template-columns:repeat(2,1fr)}
+    .steps-row{grid-template-columns:repeat(2,1fr);gap:34px 20px}
+    .steps-row::before{display:none}
+  }
+  @media (max-width:920px){
+    nav{
+      position:fixed;top:72px;left:16px;right:16px;z-index:59;
+      background:var(--white);border-radius:24px;box-shadow:var(--shadow);
+      flex-direction:column;gap:2px;padding:16px;margin:0;
+      opacity:0;visibility:hidden;transform:translateY(-10px);
+      transition:opacity .3s ease,transform .3s ease,visibility .3s;
+    }
+    header.open nav{opacity:1;visibility:visible;transform:none}
+    nav a{padding:12px 16px;border-radius:13px;font-size:1rem}
+    nav a:hover{background:var(--blush)}
+    nav a::after{display:none}
+    .nav-cta{display:inline-flex;margin-top:10px;width:100%}
+    .burger{display:flex}
+    .head-cta{display:none}
+    .hero-in{grid-template-columns:1fr}
+    .hero-photo{max-width:360px}
+    .qgrid{grid-template-columns:1fr}
+    .calc-card{grid-template-columns:1fr}
+    .contact-card{grid-template-columns:1fr}
+    .contact-r{min-height:280px;order:-1}
+  }
+  @media (max-width:640px){
+    .ogrid{grid-template-columns:1fr}
+    .gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:185px}
+    .steps-row{grid-template-columns:1fr;gap:30px}
+    .hero-in{gap:36px}
+    .facts{gap:22px}
+  }
+  @media (max-width:420px){
+    .gal{grid-template-columns:1fr;grid-auto-rows:230px}
+    .gal .big{grid-column:span 1;grid-row:span 1}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.001s!important;animation-iteration-count:1!important;
+      transition-duration:.001s!important;
+    }
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap head-in">
+    <a class="logo" href="#top" aria-label="Домашні торти, на початок сторінки">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 11h10l-1.2 8.2a1.5 1.5 0 0 1-1.5 1.3H9.7a1.5 1.5 0 0 1-1.5-1.3L7 11Z"/>
+        <path d="M5.8 11a6.2 6.2 0 0 1 12.4 0"/>
+        <path d="M12 4.6v1.8"/>
+        <circle cx="12" cy="3.4" r="1.1" fill="currentColor" stroke="none"/>
+      </svg>
+      Домашні торти
+    </a>
+    <nav id="menu" aria-label="Головне меню">
+      <a href="#smaky">Смаки</a>
+      <a href="#svyata">Приводи</a>
+      <a href="#galereya">Галерея</a>
+      <a href="#kroky">Як замовити</a>
+      <a href="#kalkulyator">Калькулятор</a>
+      <a href="#kontakty">Контакти</a>
+      <a class="btn nav-cta" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">Написати на OLX</a>
+    </nav>
+    <a class="btn head-cta" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">Написати на OLX</a>
+    <button class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-panel">
+        <div aria-hidden="true">
+          <span class="spr s1"></span><span class="spr s2"></span><span class="spr s3"></span>
+          <span class="spr s4"></span><span class="spr s5"></span><span class="spr s6"></span>
+        </div>
+        <div class="hero-in">
+          <div>
+            <h1>Домашні торти, що <em>пахнуть святом</em></h1>
+            <p class="hero-sub">Привіт! Я Валерія, і вже понад 12 років печу домашні торти в Запоріжжі: дитячі, весільні та ювілейні. Тільки натуральні продукти, перевірені часом рецепти і багато уваги до кожної деталі.</p>
+            <div class="hero-cta">
+              <a class="btn big" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">
+                Написати на OLX
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+              </a>
+              <small>Найшвидший спосіб замовити: написати мені в чат OLX</small>
+            </div>
+            <div class="facts">
+              <div class="fact"><b>12+</b><span>років досвіду</span></div>
+              <div class="fact"><b>550 грн</b><span>за кілограм</span></div>
+              <div class="fact"><b>11</b><span>смаків на вибір</span></div>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <div class="hero-img">
+              <img src="img/t1.jpg" alt="Весільний торт із кремом та свіжими ягодами" width="800" height="1000">
+            </div>
+          </div>
+        </div>
+        <svg class="drip" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+          <rect x="0" y="0" width="1440" height="12"/>
+          <circle cx="70" cy="12" r="12"/>
+          <ellipse cx="170" cy="14" rx="10" ry="19"/>
+          <circle cx="260" cy="12" r="8"/>
+          <ellipse cx="365" cy="15" rx="12" ry="24"/>
+          <circle cx="470" cy="12" r="10"/>
+          <circle cx="560" cy="12" r="7"/>
+          <ellipse cx="660" cy="14" rx="11" ry="20"/>
+          <circle cx="760" cy="12" r="13"/>
+          <ellipse cx="870" cy="15" rx="9" ry="17"/>
+          <circle cx="960" cy="12" r="8"/>
+          <ellipse cx="1060" cy="14" rx="12" ry="23"/>
+          <circle cx="1170" cy="12" r="9"/>
+          <ellipse cx="1270" cy="13" rx="10" ry="16"/>
+          <circle cx="1380" cy="12" r="12"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLAVORS -->
+  <section id="smaky">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Оберіть свій смак</h2>
+        <p class="lead">Усі торти готую з натуральних продуктів за рецептами, які люблю сама. Ціна однакова для будь-якого смаку: 550 грн за кілограм.</p>
+      </div>
+      <div class="fgrid">
+        <article class="fcard reveal" style="--d:.02s"><div class="fmed c1">І</div><h3>Іней</h3><p>Ніжний вологий бісквіт і легкий вершковий крем. Класика, яка тане у роті.</p></article>
+        <article class="fcard reveal" style="--d:.05s"><div class="fmed c2">П</div><h3>Празький</h3><p>Шоколадні коржі з насиченим какао-кремом. Той самий смак дитинства.</p></article>
+        <article class="fcard reveal" style="--d:.08s"><div class="fmed c3">С</div><h3>Сникерс</h3><p>Шоколадний бісквіт, солона карамель і арахіс. Ситний і дуже яскравий на смак.</p></article>
+        <article class="fcard reveal" style="--d:.11s"><div class="fmed c1">С</div><h3>Спартак</h3><p>Шоколадні медові коржі з ніжним кремом. Глибокий смак без зайвої солодкості.</p></article>
+        <article class="fcard reveal" style="--d:.02s"><div class="fmed c2">М</div><h3>Медовик</h3><p>Тонкі медові коржі та сметанковий крем. М'який, домашній і дуже рідний.</p></article>
+        <article class="fcard reveal" style="--d:.05s"><div class="fmed c3">В</div><h3>Вершковий з фруктами</h3><p>Легкий вершковий крем і багато свіжих фруктів та ягід. Ніби літо на тарілці.</p></article>
+        <article class="fcard reveal" style="--d:.08s"><div class="fmed c1">Ч</div><h3>Червоний оксамит</h3><p>Ефектні червоні коржі та крем-чіз. Красень і на смак, і на фото.</p></article>
+        <article class="fcard reveal" style="--d:.11s"><div class="fmed c2">Й</div><h3>Йогуртовий</h3><p>Майже невагомий торт з прохолодним йогуртовим кремом. Для тих, хто не любить дуже солодке.</p></article>
+        <article class="fcard reveal" style="--d:.02s"><div class="fmed c3">К</div><h3>Київський</h3><p>Знаменитий торт з горіхами за класичним рецептом. Свято в кожному шматочку.</p></article>
+        <article class="fcard reveal" style="--d:.05s"><div class="fmed c1">Ф</div><h3>Фереро Роше</h3><p>Шоколадно-горіховий смак улюблених цукерок, тільки у форматі цілого торта.</p></article>
+        <article class="fcard reveal" style="--d:.08s"><div class="fmed c2">М</div><h3>Марс</h3><p>Карамель, нуга і шоколад. Знайдений смак для справжніх солодкоїжок.</p></article>
+        <article class="fcard custom reveal" style="--d:.11s">
+          <h3>Хочете інший смак?</h3>
+          <p>Напишіть, що ви любите, і ми підберемо рецепт разом.</p>
+          <a href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">Написати на OLX
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OCCASIONS -->
+  <section id="svyata" class="occasions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Торт до вашого свята</h2>
+        <p class="lead">Підкажу вагу під кількість гостей і підберу декор, який пасує саме вашому приводу.</p>
+      </div>
+      <div class="ogrid">
+        <article class="ocard reveal" style="--d:.02s">
+          <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a5.2 5.2 0 0 1 5.2 5.3c0 3-2.3 5.7-5.2 5.7s-5.2-2.7-5.2-5.7A5.2 5.2 0 0 1 12 3Z"/><path d="M12 14c-.6 1.6.6 2.1.6 3.2 0 1-1.2 1.4-1.2 2.8"/><path d="M10.3 7.2c.3-1 1-1.7 1.7-2"/></svg></div>
+          <h3>Дитячі</h3>
+          <p>Яскраві торти з улюбленими героями, фігурками та ягодами. Зазвичай від 2 кг, щоб вистачило всім гостям.</p>
+        </article>
+        <article class="ocard reveal" style="--d:.06s">
+          <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M15 5.5l1.2 1.5h-2.4L15 5.5Z"/></svg></div>
+          <h3>Весільні</h3>
+          <p>Ніжні багатоярусні торти з ягодами чи квітами. Порахую вагу під кількість гостей на банкеті.</p>
+        </article>
+        <article class="ocard reveal" style="--d:.1s">
+          <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20h15"/><path d="M6 20v-4.6A2.4 2.4 0 0 1 8.4 13h7.2a2.4 2.4 0 0 1 2.4 2.4V20"/><path d="M12 10V7.5"/><path d="M12 5.6c.9-1.1.9-1.8 0-2.9-.9 1.1-.9 1.8 0 2.9Z"/></svg></div>
+          <h3>Ювілейні</h3>
+          <p>Святковий торт з іменним написом або цифрами. Теплий привід заслуговує особливого смаку.</p>
+        </article>
+        <article class="ocard reveal" style="--d:.14s">
+          <div class="oic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M9 8V6.5A2.5 2.5 0 0 1 11.5 4h1A2.5 2.5 0 0 1 15 6.5V8"/><path d="M4 13h16"/></svg></div>
+          <h3>Корпоративні</h3>
+          <p>Стриманий декор і привітання для команди. Смачний спосіб подякувати колегам.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="galereya">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2">Галерея робіт</h2>
+        <p class="lead">Кілька тортів, щоб ви могли придивитися до стилю та декору.</p>
+      </div>
+      <div class="gal">
+        <figure class="big reveal">
+          <img src="img/t1.jpg" alt="Весільний торт із ягодами" loading="lazy">
+          <figcaption class="tag">Весільний</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.06s">
+          <img src="img/t2.jpg" alt="Дитячий торт із фігурками" loading="lazy">
+          <figcaption class="tag">Дитячий з фігурками</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.1s">
+          <img src="img/t3.jpg" alt="Червоний оксамит у розрізі" loading="lazy">
+          <figcaption class="tag">Червоний оксамит</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.06s">
+          <img src="img/t4.jpg" alt="Ягідний вершковий торт" loading="lazy">
+          <figcaption class="tag">Ягідний вершковий</figcaption>
+        </figure>
+        <figure class="reveal" style="--d:.1s">
+          <img src="img/t5.jpg" alt="Медовик з медовими коржами" loading="lazy">
+          <figcaption class="tag">Медовик</figcaption>
+        </figure>
+        <a class="cta-tile reveal" style="--d:.14s" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">
+          <b>Хочете торт на своє свято?</b>
+          <span>Написати на OLX
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT Q&A -->
+  <section id="pytannya" class="chatqa">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Що найчастіше питають у чаті</h2>
+        <p class="lead">Короткі відповіді, які заощадять вам час. Якщо свого питання не знайшли, просто напишіть мені на OLX.</p>
+      </div>
+      <div class="qgrid">
+        <article class="qcard reveal" style="--d:.02s">
+          <div class="qtop">З чату OLX</div>
+          <h3>За скільки днів краще замовляти?</h3>
+          <p>Хоча б за два-три дні. На свята та вихідні краще написати раніше, щоб точно була вільна дата.</p>
+        </article>
+        <article class="qcard reveal" style="--d:.06s">
+          <div class="qtop">З чату OLX</div>
+          <h3>Скільки коштує торт?</h3>
+          <p>550 грн за кілограм, ціна однакова для всіх смаків. Ягоди, фігурки та інший декор порахуємо окремо, в чаті все поясню.</p>
+        </article>
+        <article class="qcard reveal" style="--d:.1s">
+          <div class="qtop">З чату OLX</div>
+          <h3>Як забрати готовий торт?</h3>
+          <p>Самовивіз у Запоріжжі. Якщо потрібна доставка, обговоримо її в чаті і знайдемо зручний варіант.</p>
+        </article>
+        <article class="qcard reveal" style="--d:.14s">
+          <div class="qtop">З чату OLX</div>
+          <h3>Що написати в першому повідомленні?</h3>
+          <p>Привід, дату, кількість гостей і бажаний смак. Далі я підкажу з вагою, декором і вартістю.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section id="kroky">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <h2 class="h2">Чотири кроки до торта</h2>
+        <p class="lead">Від першого повідомлення до святкового столу.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step reveal" style="--d:.02s">
+          <div class="snum">1</div>
+          <h3>Напишіть на OLX</h3>
+          <p>Привід, дата і кількість гостей. Цього досить, щоб почати.</p>
+        </div>
+        <div class="step reveal" style="--d:.07s">
+          <div class="snum">2</div>
+          <h3>Обираємо смак і декор</h3>
+          <p>Разом підберемо рецепт, вагу та прикраси під ваше свято.</p>
+        </div>
+        <div class="step reveal" style="--d:.12s">
+          <div class="snum">3</div>
+          <h3>Я печу ваш торт</h3>
+          <p>Готую з натуральних продуктів, свіже до самого свята.</p>
+        </div>
+        <div class="step reveal" style="--d:.17s">
+          <div class="snum">4</div>
+          <h3>Смачного!</h3>
+          <p>Забираєте торт у домовлений час, і свято стає солодшим.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="kalkulyator" class="calcsec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="h2">Калькулятор вартості</h2>
+        <p class="lead">Прикиньте ціну свого торта за кілька секунд. Це орієнтовний розрахунок, точну вартість узгодимо в чаті.</p>
+      </div>
+      <div class="calc-card reveal">
+        <div class="calc-controls">
+          <div class="field">
+            <div class="field-head">
+              <label for="wgt">Вага торта</label>
+              <output id="wOut" for="wgt">2 кг</output>
+            </div>
+            <input type="range" id="wgt" min="1" max="6" step="0.5" value="2" aria-label="Вага торта в кілограмах">
+            <div class="range-scale"><span>1 кг</span><span>6 кг</span></div>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="rec">Рецепт</label></div>
+            <select id="rec">
+              <option>Іней</option>
+              <option>Празький</option>
+              <option selected>Сникерс</option>
+              <option>Спартак</option>
+              <option>Медовик</option>
+              <option>Вершковий з фруктами</option>
+              <option>Червоний оксамит</option>
+              <option>Йогуртовий</option>
+              <option>Київський</option>
+              <option>Фереро Роше</option>
+              <option>Марс</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-head"><label for="dec">Декор</label></div>
+            <select id="dec">
+              <option value="0">Класичний вигляд, без декору</option>
+              <option value="150">Свіжі ягоди та фрукти</option>
+              <option value="250">Фігурки та іменний напис</option>
+              <option value="400">Святковий: квіти, топер, стрічки</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result">
+          <p class="calc-label">Орієнтовна вартість</p>
+          <div class="calc-num" id="total">≈ 1 100 грн</div>
+          <p class="calc-sum" id="summary"></p>
+          <a class="btn light" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">
+            Написати на OLX
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="calc-note">Ціна за кілограм: 550 грн. Фінальну вартість із декором узгодимо в чаті OLX.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="kontakty">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div class="contact-l">
+          <h2 class="h2">Напишіть мені у чат</h2>
+          <p>Замовлення та всі питання через чат OLX. Розкажіть про привід, дату і кількість гостей, а я підкажу смак, порахую вагу і назву точну вартість.</p>
+          <a class="btn big" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">
+            Написати на OLX
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="chips">
+            <span class="chip">Запоріжжя</span>
+            <span class="chip">Досвід: 12+ років</span>
+            <span class="chip">550 грн за кг</span>
+            <span class="chip">Замовлення: чат OLX</span>
+          </div>
+        </div>
+        <div class="contact-r">
+          <img src="img/t3.jpg" alt="Шматочок торта Червоний оксамит" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="foot-drip" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+    <rect x="0" y="0" width="1440" height="12"/>
+    <circle cx="90" cy="12" r="11"/>
+    <ellipse cx="230" cy="14" rx="10" ry="18"/>
+    <circle cx="380" cy="12" r="8"/>
+    <ellipse cx="520" cy="15" rx="12" ry="22"/>
+    <circle cx="680" cy="12" r="10"/>
+    <ellipse cx="830" cy="13" rx="9" ry="16"/>
+    <circle cx="980" cy="12" r="12"/>
+    <ellipse cx="1130" cy="14" rx="11" ry="20"/>
+    <circle cx="1290" cy="12" r="9"/>
+    <circle cx="1400" cy="12" r="7"/>
+  </svg>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 11h10l-1.2 8.2a1.5 1.5 0 0 1-1.5 1.3H9.7a1.5 1.5 0 0 1-1.5-1.3L7 11Z"/>
+          <path d="M5.8 11a6.2 6.2 0 0 1 12.4 0"/>
+          <path d="M12 4.6v1.8"/>
+          <circle cx="12" cy="3.4" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        Домашні торти
+      </a>
+      <p>Торти на замовлення в Запоріжжі: печу вдома, з натуральних продуктів і з любов'ю до деталей.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Меню у футері">
+      <a href="#smaky">Смаки</a>
+      <a href="#svyata">Приводи</a>
+      <a href="#galereya">Галерея</a>
+      <a href="#kalkulyator">Калькулятор</a>
+      <a href="#kontakty">Контакти</a>
+    </nav>
+    <a class="btn foot-cta" href="https://www.olx.ua/uk/list/user/2dNHco/" target="_blank" rel="noopener">Написати на OLX</a>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© <span id="yr">2025</span> Валерія, домашній кондитер</span>
+    <span>Запоріжжя · замовлення через чат OLX</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var OLX="https://www.olx.ua/uk/list/user/2dNHco/";
+
+  /* year */
+  var yr=document.getElementById("yr");
+  if(yr){yr.textContent=new Date().getFullYear();}
+
+  /* header shadow */
+  var header=document.getElementById("header");
+  function onScroll(){header.classList.toggle("scrolled",window.scrollY>8);}
+  window.addEventListener("scroll",onScroll,{passive:true});
+  onScroll();
+
+  /* burger */
+  var burger=document.getElementById("burger");
+  var menu=document.getElementById("menu");
+  function setMenu(open){
+    header.classList.toggle("open",open);
+    burger.setAttribute("aria-expanded",open?"true":"false");
+    burger.setAttribute("aria-label",open?"Закрити меню":"Відкрити меню");
+  }
+  burger.addEventListener("click",function(){setMenu(!header.classList.contains("open"));});
+  menu.addEventListener("click",function(e){
+    if(e.target.closest("a")){setMenu(false);}
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){setMenu(false);}
+  });
+
+  /* reveal on scroll */
+  var reveals=document.querySelectorAll(".reveal");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduced||!("IntersectionObserver" in window)){
+    reveals.forEach(function(el){el.classList.add("in");});
+  }else{
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+      });
+    },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
+    reveals.forEach(function(el){io.observe(el);});
+  }
+
+  /* calculator */
+  var PRICE=550;
+  var wgt=document.getElementById("wgt");
+  var rec=document.getElementById("rec");
+  var dec=document.getElementById("dec");
+  var wOut=document.getElementById("wOut");
+  var total=document.getElementById("total");
+  var summary=document.getElementById("summary");
+
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ");}
+  function kg(v){return (v%1?v.toFixed(1).replace(".",","):String(v))+" кг";}
+  function paint(){
+    var p=(wgt.value-wgt.min)/(wgt.max-wgt.min)*100;
+    wgt.style.background="linear-gradient(90deg,var(--berry) "+p+"%,var(--cream2) "+p+"%)";
+  }
+  function upd(){
+    var w=parseFloat(wgt.value);
+    var d=parseInt(dec.value,10)||0;
+    var sum=Math.round(w*PRICE+d);
+    wOut.textContent=kg(w);
+    total.textContent="≈ "+fmt(sum)+" грн";
+    summary.textContent=rec.value+" · "+kg(w)+" · "+dec.options[dec.selectedIndex].text;
+    paint();
+  }
+  wgt.addEventListener("input",upd);
+  rec.addEventListener("change",upd);
+  dec.addEventListener("change",upd);
+  upd();
+})();
+</script>
+</body>
+</html>
